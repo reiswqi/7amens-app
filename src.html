@@ -1351,14 +1351,19 @@ function vSept(){const id=String(V.sv||'0'),x=id[0]==='p'?SEPT_PLUS[+id.slice(1)
  <div class="panel soon"><span class="eyebrow">Bientôt</span><p class="small soft">Le contenu de cette prière sera ajouté très prochainement.</p></div>
  ${i>=0?(svDone(i)?`<div class="d21wait">✓ ${x.n===0?'Introduction terminée':'Veille '+x.n+' terminée'}</div>`:`<button class="btn gold" data-a="svdone" data-i="${i}">${ic('check')} ${x.n===0?"J'ai terminé l'introduction":"J'ai prié cette veille"}</button>`):''}`}
 // Pop-up à l'ouverture : guide vers l'étape disponible (Introduction, puis la veille du jour)
-function svPopup(){if($('#svpop')||$('#unlock'))return;const n=svNext();if(n<0)return;const x=SEPT[n],u=document.createElement('div');u.id='svpop';u.className='scrim';
+function svPopup(k){if($('#svpop')||$('#unlock'))return;const last=String(k||'').endsWith(':b');const n=svNext();if(n<0)return;const x=SEPT[n],u=document.createElement('div');u.id='svpop';u.className='scrim';
  u.innerHTML=`<div class="modal svpop" role="dialog" aria-modal="true" aria-label="Les 7 Prières Sacrées"><span class="svpimg" style="background-image:url(${x.img})"><span class="badge svnum">${x.n}</span></span>
-  <span class="eyebrow">Les 7 Prières Sacrées</span><h2>${n===0?'Votre parcours commence ici':esc(x.t)+' vous attend'}</h2>
-  <p>${n===0?"Avant la première veille, découvrez comment vivre ces 7 prières sacrées.":esc(x.s)+' : votre prière de cette veille est ouverte.'}</p>
+  <span class="eyebrow">Les 7 Prières Sacrées</span><h2>${n===0?'Votre parcours commence ici':last?'Avant le lever du jour':esc(x.t)+' vous attend'}</h2>
+  <p>${n===0?"Avant la première veille, découvrez comment vivre ces 7 prières sacrées.":last?'Il reste 30 minutes avant 7h pour prier '+esc(x.t.toLowerCase())+' ('+esc(x.s)+') dans le silence de l\'aube.':esc(x.s)+' : votre prière de cette veille est ouverte.'}</p>
   <button class="btn gold" data-a="svpopgo" data-i="${n}">${n===0?"Commencer l'introduction":'Ouvrir la '+esc(x.t.toLowerCase())} →</button><button class="linkbtn" data-a="svpopno">Plus tard</button></div>`;
- document.body.appendChild(u);track('svpopup',{etape:n})}
-function svMaybePopup(){if(!S.user||V.svp||V.day||V.menu||V.fm||V.tab!=='home'||$('#unlock')||$('#pdpop')||$('#svpop')||$('#welcome'))return;
- if(svNext()<0)return;V.svp=true;setTimeout(svPopup,700)}
+ document.body.appendChild(u);track('svpopup',{etape:n,moment:k})}
+// Pop-up des 7 veilles (Lucas, 14/12/2026) : à la toute 1re ouverture de l'app, puis chaque jour à 3h30 (1re ouverture entre 3h30 et 6h30)
+// et à 6h30 (entre 6h30 et 7h, « il reste 30 minutes »), seulement s'il reste une veille ouverte non priée. Heure du téléphone. Une fois chacun (S.sv7.pops).
+const svSlot=()=>{if(!S.sv7.first)return 'first';const d=new Date(),m=d.getHours()*60+d.getMinutes();return m>=210&&m<390?TODAY+':a':m>=390&&m<420?TODAY+':b':null};
+function svMaybePopup(){if(!S.user||V.day||V.menu||V.fm||V.tab!=='home'||$('#unlock')||$('#pdpop')||$('#svpop')||$('#welcome'))return;
+ if(svNext()<0)return;const k=svSlot(),P=S.sv7.pops||{};if(!k||P[k])return;
+ const np={[k]:1};for(const j in P)if(j.startsWith(TODAY))np[j]=1;S.sv7.pops=np;if(k==='first')S.sv7.first=1;save();V.svp=true;setTimeout(()=>svPopup(k),700)}
+setInterval(()=>{if(S.user)svMaybePopup()},30000);
 // Grande carte de l'Accueil : le parcours des 7 Prières Sacrées (prochaine étape ouverte, sinon la prochaine à s'ouvrir)
 function svHero(){const n=svNext(),l=svLocked(),k=n>=0?n:(l>=0?l:7),x=SEPT[k],all=S.sv7.done.length>=SEPT.length;
  return `<button class="hc hero banner svhero" data-a="${n>=0?'svopen':'tab'}" ${n>=0?`data-i="${n}"`:'data-t="lib"'} style="background-image:url(${x.img})">
