@@ -84,7 +84,7 @@ th{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--so
 <script>
 /* Painel Admin : servido pelo servidor Railway em /admin. Lê os dados por /api/admin/* com a senha ADMIN_PASSWORD.
    Aberto no GitHub Pages, redireciona para o endereço do Railway (ADMIN_URL). */
-const ADMIN_URL='https://sept-production-d7086782.up.railway.app/admin';  // ex. https://app-production-xxxx.up.railway.app/admin
+const ADMIN_URL='https://app-7amens.online/admin';
 const API=location.hostname.endsWith('github.io')?null:'';  // no Railway: mesmo endereço
 if(API===null&&ADMIN_URL)location.replace(ADMIN_URL);
 
@@ -213,7 +213,7 @@ function funnelPanel(){const f=ST.fun;if(!f)return '';
   <p id="fres" class="muted" style="margin:8px 0 0"></p><div id="funbox"></div></div>`}
 function mailPanel(){const m=ST.mail;if(!m)return '';const n=Math.min(m.pending,m.remainingToday);
  return `<div class="panel"><h3>E-mail de acesso aos compradores (Brevo)</h3>
-  ${m.ready?`<p>Remetente: <b>${esc(m.senderName)} &lt;${esc(m.sender)}&gt;</b> · respostas dos clientes vão para contact@app-parcoursdefoi.online, que encaminha para o seu Gmail</p>`:'<p><span class="tag">falta configurar</span> Adicione no Railway (serviço app → Variables): <b>BREVO_API_KEY</b> e <b>BREVO_SENDER</b>.</p>'}
+  ${m.ready?`<p>Remetente: <b>${esc(m.senderName)} &lt;${esc(m.sender)}&gt;</b> · respostas dos clientes vão para contact@app-7amens.online, que encaminha para o seu Gmail</p>`:'<p><span class="tag">falta configurar</span> Adicione no Railway (serviço app → Variables): <b>BREVO_API_KEY</b> e <b>BREVO_SENDER</b>.</p>'}
   <div class="facts" style="margin:10px 0"><div><b>${m.pending}</b><span>compradores esperando o e-mail (liberados, sem conta)</span></div><div><b>${m.sent}</b><span>já receberam</span></div>
    <div><b>${m.sentToday} / ${m.limit}</b><span>enviados nas últimas 24 h (limite diário)</span></div><div><b style="color:${m.failed?'var(--bad)':'inherit'}">${m.failed}</b><span>falharam</span></div></div>
   ${m.lastErrors&&m.lastErrors.length?`<p class="err" style="font-size:12px">Últimas falhas: ${m.lastErrors.map(e=>esc(e.email+' — '+e.error)).join(' · ')}</p>`:''}

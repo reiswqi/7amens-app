@@ -18,7 +18,7 @@ if (PASS.length < 8) console.error('⚠️ ADMIN_PASSWORD (8+ caractères) manqu
 const pool = new Pool({ connectionString: process.env.DATABASE_URL, max: 5,
   ssl: process.env.PGSSL === '1' ? { rejectUnauthorized: false } : undefined });
 const ADMIN_HTML = path.join(__dirname, '..', 'admin.html');
-// ---------- l'app elle-même (domaine app-parcoursdefoi.online) : seulement la page, img/ et video/ ----------
+// ---------- l'app elle-même (domaine app-7amens.online) : seulement la page, img/ et video/ ----------
 const ROOT = path.join(__dirname, '..');
 const APP_HTML = path.join(ROOT, 'temps-abondance.html');
 const MIME = { '.html': 'text/html; charset=utf-8', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.mp4': 'video/mp4', '.ico': 'image/x-icon' };
