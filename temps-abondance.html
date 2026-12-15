@@ -1224,7 +1224,7 @@ const PIO_NOV=[
  {t:"Jour 9 · La consécration",p:"Cœur Sacré de Jésus, au terme de cette neuvaine, je te consacre ma vie, ma famille et {intention}. Règne sur mon cœur et sur ma maison. En toi, je mets toute ma confiance. Amen."}
 ];
 // État : S.pio = {n:{conjoint,enfants,malades,eloignes,defunts,proches}, set, start, done:[], last, nint, nd:[], nlast} ; accès : S.ent.pio (renvoyé par le serveur aux seuls acheteurs)
-const PIO_URL='https://checkout.kashpay.com/checkout/checkout-1797216786610';   // checkout KashPay du Carême de Padre Pio (à renseigner) : bouton des non-acheteurs
+const PIO_URL='https://checkout.kashpay.com.br/checkout/checkout-1797216786610';   // checkout KashPay du Carême de Padre Pio (à renseigner) : bouton des non-acheteurs
 const PIO_PRICE='98\u202f€'; // prix affiché sur l'offre (ex. '27\u202f€'), vide = pas de prix
 const pioOwned=()=>!!(S.ent&&S.ent.pio);
 const pioSplit=v=>String(v||'').split(/\s*(?:,|;|\n|\bet\b|&)\s*/i).map(x=>x.trim()).filter(Boolean).slice(0,12);
@@ -1382,7 +1382,7 @@ const UPS=[
   // offre affichée sous la vidéo quand la vidéo atteint `at` secondes (temps regardé, via vturb displayHiddenElements)
   offer:{at:284,t:'Le Bouclier Complet',s:'Les quatre archanges réunis autour de votre vie',price:'47\u202f€',per:'Moins de 12 € par archange',
    li:["Les prières de Saint Michel, Saint Gabriel, Saint Raphaël et Saint Uriel, à écouter et à lire","Un archange pour chaque besoin : protection, chemins, guérison et sagesse","Accès à vie, sur votre téléphone"],
-   cta:'Je choisis le Bouclier Complet',url:'https://checkout.kashpay.com/checkout/checkout-1797215356401'},
+   cta:'Je choisis le Bouclier Complet',url:'https://checkout.kashpay.com.br/checkout/checkout-1797215356401'},
   sub:'Choisissez un archange pour ouvrir sa prière.',
   items:[{t:'Saint Michel — Protection',s:'Protection pour vous, votre famille et votre maison.',img:'img/up-mich.jpg?v=2'},
    {t:'Saint Gabriel — Chemins',s:'Nouveaux chemins, travail et direction de Dieu.',img:'img/up-gab.jpg?v=2'},
@@ -1391,7 +1391,7 @@ const UPS=[
  {id:'cant',t:'Cantique Angélique',s:'Votre parcours de 7 jours, avec un audio pour chaque jour.',img:'img/up-cant.jpg?v=2',vt:'6b1f42acd3bd028d4235f497',ar:133.33,
   offer:{at:475,t:'Le Cantique Angélique',s:'Sept jours de chant sacré, un pour chaque jour',price:'39,90\u202f€',per:'Moins de 6 € par jour de chant sacré',
    li:["7 jours pour confier à Dieu vos fardeaux, votre paix, votre santé, votre travail, votre famille, vos nouveaux chemins et votre gratitude","Un jour s'ouvre à la fois, ici même dans l'application","Chaque jour : un chant à écouter, une prière à lire et une déclaration de foi"],
-   cta:'Je veux le Cantique Angélique',url:'https://checkout.kashpay.com/checkout/checkout-1797215891447'},
+   cta:'Je veux le Cantique Angélique',url:'https://checkout.kashpay.com.br/checkout/checkout-1797215891447'},
   sub:'Votre parcours de 7 jours',
   secs:['Prospérité','Santé','Restauration de la famille'],
   days:['Déposez ce qui pèse le plus','Paix pour le cœur','Santé','Travail et finances','Famille','Nouveaux chemins','Gratitude et abandon']}
