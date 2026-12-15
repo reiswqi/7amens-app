@@ -6,7 +6,7 @@ const SLOTS = ['08:15', '12:30', '19:45'];             // heure de Paris
 // {p} = prénom (ou rien), chaque étape : s = objet, pre = aperçu dans la boîte de réception, b = paragraphes, cta, go = route de l'app
 const STEPS = [
  { s: '{p}votre espace est ouvert… il ne manque que vous', pre: 'Tout est prêt : un seul bouton à toucher.', go: '',
-   b: ["Votre achat est bien confirmé et votre espace <b>Prière Sacrée</b> est ouvert depuis hier.", "Vos prières, vos programmes et vos bonus vous attendent. Il ne manque plus qu'une chose : <b>vous</b>.", "Touchez le bouton : vous entrez directement, sans mot de passe à retenir."], cta: 'Entrer dans mon espace' },
+   b: ["Votre achat est bien confirmé et votre espace <b>7 Amen avant l’Aube</b> est ouvert depuis hier.", "Vos prières, vos programmes et vos bonus vous attendent. Il ne manque plus qu'une chose : <b>vous</b>.", "Touchez le bouton : vous entrez directement, sans mot de passe à retenir."], cta: 'Entrer dans mon espace' },
  { s: 'Une prière a été scellée pour vous ce matin', pre: "Elle ne s'ouvre qu'une fois par jour, et seulement pour vous.", go: 'message',
    b: ["Chaque matin, une prière est choisie pour vous et placée sous un <b>sceau de cire</b>.", "Celle d'aujourd'hui vous attend encore. Personne d'autre ne reçoit la même que vous.", "Touchez le sceau, et découvrez aussi ce qu'elle signifie <b>pour votre journée</b>."], cta: 'Briser le sceau' },
  { s: 'Pourquoi tant de prières restent sans réponse ?', pre: "Ce n'est pas un manque de foi. C'est autre chose…", go: 'prog-fond-1',
@@ -47,18 +47,18 @@ function funnelEmail(n, email, name, appUrl, firstName) {
 <div style="display:none;max-height:0;overflow:hidden">${h(st.pre)}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4efe4"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:16px;border:1px solid #e3d6b8">
-<tr><td style="padding:28px 26px 4px;text-align:center"><div style="font-size:15px;letter-spacing:3px;color:#8a6a1e;font-family:Arial,sans-serif;font-weight:bold">✦ PRIÈRE SACRÉE ✦</div>
+<tr><td style="padding:28px 26px 4px;text-align:center"><div style="font-size:15px;letter-spacing:3px;color:#8a6a1e;font-family:Arial,sans-serif;font-weight:bold">✦ 7 AMEN AVANT L’AUBE ✦</div>
  <h1 style="margin:16px 0 0;font-size:28px;line-height:1.25;font-weight:normal;color:#1c2540">${p ? 'Bonjour ' + h(p) + ',' : 'Bonjour,'}</h1></td></tr>
 <tr><td style="padding:10px 28px 0;font-size:20px;line-height:1.6">${st.b.map(x => `<p style="margin:14px 0 0">${x}</p>`).join('')}</td></tr>
 <tr><td align="center" style="padding:26px 26px 4px"><a href="${h(link)}" style="display:inline-block;background:#b98f3c;background-image:linear-gradient(90deg,#d9b866,#b98f3c);color:#ffffff;text-decoration:none;font-family:Arial,sans-serif;font-size:20px;font-weight:bold;letter-spacing:1px;padding:19px 30px;border-radius:12px">${h(st.cta.toUpperCase())}</a></td></tr>
 <tr><td style="padding:14px 28px 0;text-align:center;font-family:Arial,sans-serif;font-size:15px;color:#6b6b6b">Votre e-mail d'accès : <b style="color:#1c2540">${h(email)}</b><br>(il est déjà rempli quand vous touchez le bouton)</td></tr>
-<tr><td style="padding:24px 26px 28px;font-size:19px;line-height:1.5;text-align:center;font-style:italic;color:#5b4a22">Que la paix vous accompagne,<br><span style="font-style:normal;font-weight:bold">L'équipe Prière Sacrée</span></td></tr>
+<tr><td style="padding:24px 26px 28px;font-size:19px;line-height:1.5;text-align:center;font-style:italic;color:#5b4a22">Que la paix vous accompagne,<br><span style="font-style:normal;font-weight:bold">L'équipe 7 Amen avant l’Aube</span></td></tr>
 </table>
 <p style="max-width:560px;font-family:Arial,sans-serif;font-size:13px;line-height:1.5;color:#7a7a7a;margin:16px auto 0;text-align:center">
  Si le bouton ne fonctionne pas : <a href="${h(link)}" style="color:#8a6a1e;word-break:break-all">${h(link)}</a><br>
- Vous recevez cet e-mail car vous avez acheté Prière Sacrée avec l'adresse ${h(email)}. Ces rappels s'arrêtent dès votre première connexion.</p>
+ Vous recevez cet e-mail car vous avez acheté 7 Amen avant l’Aube avec l'adresse ${h(email)}. Ces rappels s'arrêtent dès votre première connexion.</p>
 </td></tr></table></body></html>`;
-  const text = `${p ? 'Bonjour ' + p + ',' : 'Bonjour,'}\n\n${st.b.map(strip).join('\n\n')}\n\n${st.cta} : ${link}\n\nVotre e-mail d'accès : ${email}\n\nQue la paix vous accompagne,\nL'équipe Prière Sacrée`;
+  const text = `${p ? 'Bonjour ' + p + ',' : 'Bonjour,'}\n\n${st.b.map(strip).join('\n\n')}\n\n${st.cta} : ${link}\n\nVotre e-mail d'accès : ${email}\n\nQue la paix vous accompagne,\nL'équipe 7 Amen avant l’Aube`;
   return { subject, html, text };
 }
 // heure de Paris (HH:MM) et date (AAAA-MM-JJ)
