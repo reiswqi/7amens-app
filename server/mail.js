@@ -17,61 +17,47 @@ function firstName(name) {
 }
 // E-mail d'annonce du nouvel accès : gros caractères, fond clair, un seul bouton (public 50 ans et +)
 function accessEmail(email, name) {
-  const p = firstName(name), link = appLink('?e=' + encodeURIComponent(email));
-  const subject = p ? `${p}, votre accès à 7 Amen avant l’Aube est prêt` : 'Votre accès à 7 Amen avant l’Aube est prêt';
+  // Modèle demandé par Lucas (15/12/2026) : simple, fond gris clair, carte blanche, bouton brun. Nom et e-mail = ceux de l'achat KashPay.
+  const p = firstName(name), full = String(name || '').trim().replace(/\s+/g, ' ').slice(0, 80), link = appLink('?e=' + encodeURIComponent(email));
+  const subject = p ? `${p}, votre accès est prêt 🙏` : 'Votre accès est prêt 🙏';
+  const B = 'font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#2b2b2b';
   const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${h(subject)}</title></head>
-<body style="margin:0;padding:0;background:#f4efe4;font-family:Georgia,'Times New Roman',serif;color:#1c2540">
-<div style="display:none;max-height:0;overflow:hidden">Votre e-mail est déjà prêt : un seul bouton à toucher.</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4efe4"><tr><td align="center" style="padding:24px 12px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:16px;border:1px solid #e3d6b8">
-<tr><td style="padding:30px 26px 6px;text-align:center">
- <div style="font-size:15px;letter-spacing:3px;color:#8a6a1e;font-family:Arial,sans-serif;font-weight:bold">✦ 7 AMEN AVANT L’AUBE ✦</div>
- <h1 style="margin:16px 0 0;font-size:30px;line-height:1.25;font-weight:normal;color:#1c2540">${p ? 'Bonjour ' + h(p) + ',' : 'Bonjour,'}</h1>
-</td></tr>
-<tr><td style="padding:12px 26px 0;font-size:20px;line-height:1.6;text-align:center">
- Votre espace <b>7 Amen avant l’Aube</b> vous attend dans notre nouvelle application.<br>Tout est prêt pour vous.
-</td></tr>
-<tr><td style="padding:22px 26px 0">
- <div style="background:#fbf6ea;border:2px solid #dcc084;border-radius:12px;padding:16px;text-align:center">
-  <div style="font-size:17px;color:#5b4a22;font-family:Arial,sans-serif">Votre e-mail d'accès :</div>
-  <div style="font-size:22px;font-weight:bold;margin-top:6px;word-break:break-all;font-family:Arial,sans-serif;color:#1c2540"><a href="${h(link)}" style="color:#1c2540;text-decoration:none">${h(email)}</a></div>
-  <div style="font-size:15px;color:#6b6b6b;margin-top:6px;font-family:Arial,sans-serif">(l'adresse utilisée lors de votre achat)</div>
- </div>
-</td></tr>
-<tr><td align="center" style="padding:26px 26px 6px">
- <a href="${h(link)}" style="display:inline-block;background:#b98f3c;background-image:linear-gradient(90deg,#d9b866,#b98f3c);color:#ffffff;text-decoration:none;font-family:Arial,sans-serif;font-size:21px;font-weight:bold;letter-spacing:1px;padding:20px 34px;border-radius:12px">OUVRIR MON ESPACE</a>
-</td></tr>
-<tr><td style="padding:16px 26px 0;font-size:19px;line-height:1.6">
- En touchant le bouton, vous entrez <b>directement</b> dans votre espace.
- <p style="margin:14px 0 0"><b>Aucun mot de passe à retenir :</b> la prochaine fois, indiquez simplement l'adresse e-mail de votre achat.</p>
-</td></tr>
-<tr><td style="padding:22px 26px 0;font-size:17px;line-height:1.6;color:#3a3a3a">
- <b>Besoin d'aide ?</b> Répondez simplement à cet e-mail : nous vous aidons avec plaisir.
-</td></tr>
-<tr><td style="padding:26px 26px 30px;font-size:19px;line-height:1.5;text-align:center;font-style:italic;color:#5b4a22">
- Que la paix et la protection vous accompagnent,<br><span style="font-style:normal;font-weight:bold">L'équipe 7 Amen avant l’Aube</span>
-</td></tr>
-</table>
-<p style="max-width:560px;font-family:Arial,sans-serif;font-size:13px;line-height:1.5;color:#7a7a7a;margin:16px auto 0;text-align:center">
- Si le bouton ne fonctionne pas, copiez cette adresse dans votre navigateur :<br><a href="${h(link)}" style="color:#8a6a1e;word-break:break-all">${h(link)}</a><br><br>
- Vous recevez cet e-mail car vous avez acheté 7 Amen avant l’Aube avec l'adresse ${h(email)}.</p>
+<body style="margin:0;padding:0;background:#f2f2f2">
+<div style="display:none;max-height:0;overflow:hidden">Vos prières sont débloquées : un seul bouton à toucher.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2f2f2"><tr><td align="center" style="padding:28px 12px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:540px;background:#ffffff;border-radius:10px"><tr><td style="padding:30px 34px 26px;${B}">
+ <h1 style="margin:0 0 18px;font-family:Arial,Helvetica,sans-serif;font-size:24px;line-height:1.3;color:#7a4a12">Votre accès est prêt 🙏</h1>
+ <p style="margin:0 0 14px">${full ? 'Bonjour ' + h(full) + ',' : 'Bonjour,'}</p>
+ <p style="margin:0 0 14px">Merci pour votre achat de <b>7 Amen avant l’Aube</b>. Vos prières sont déjà débloquées et vous attendent.</p>
+ <p style="margin:0 0 8px"><b>Pour entrer, c’est très simple :</b></p>
+ <p style="margin:0 0 6px">1. Touchez le bouton ci-dessous.</p>
+ <p style="margin:0 0 6px">2. Si l’on vous le demande, indiquez l’e-mail utilisé lors de votre achat :<br><a href="${h(link)}" style="color:#1a4fd6;font-weight:bold">${h(email)}</a></p>
+ <p style="margin:0 0 22px">3. C’est tout. Aucun mot de passe à retenir.</p>
+ <table role="presentation" cellpadding="0" cellspacing="0" align="center" style="margin:0 auto 24px"><tr><td style="background:#7a4a12;border-radius:8px">
+  <a href="${h(link)}" style="display:inline-block;padding:15px 30px;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;color:#ffffff;text-decoration:none">Ouvrir mes prières</a>
+ </td></tr></table>
+ <p style="margin:0 0 14px">Commencez aujourd’hui par l’introduction, puis priez la Première Veille. Chaque nouvelle veille s’ouvre à 3 h 30 du matin. Si vous avez ajouté un contenu en plus, vous le trouverez aussi dans l’application.</p>
+ <p style="margin:0 0 14px">Besoin d’aide ? Répondez simplement à cet e-mail ou écrivez à <a href="mailto:${h(SUPPORT)}" style="color:#7a4a12">${h(SUPPORT)}</a>.</p>
+ <p style="margin:0 0 22px">Que Dieu vous accompagne à chaque aube.</p>
+ <p style="margin:0;font-size:12px;line-height:1.5;color:#7a7a7a">Si le bouton ne fonctionne pas, copiez ce lien dans votre navigateur :<br><a href="${h(link)}" style="color:#1a4fd6;word-break:break-all">${h(link)}</a></p>
+</td></tr></table>
 </td></tr></table></body></html>`;
-  const text = `${p ? 'Bonjour ' + p + ',' : 'Bonjour,'}
+  const text = `Votre accès est prêt 🙏
 
-Votre espace 7 Amen avant l’Aube vous attend dans notre nouvelle application.
+${full ? 'Bonjour ' + full + ',' : 'Bonjour,'}
 
-Votre e-mail d'accès : ${email}
-(l'adresse utilisée lors de votre achat)
+Merci pour votre achat de 7 Amen avant l’Aube. Vos prières sont déjà débloquées et vous attendent.
 
-Ouvrez votre espace : ${link}
+Pour entrer, c’est très simple :
+1. Ouvrez ce lien : ${link}
+2. Si l’on vous le demande, indiquez l’e-mail utilisé lors de votre achat : ${email}
+3. C’est tout. Aucun mot de passe à retenir.
 
-En touchant le lien, vous entrez directement dans votre espace.
-Aucun mot de passe à retenir : la prochaine fois, indiquez simplement l'adresse e-mail de votre achat.
+Commencez aujourd’hui par l’introduction, puis priez la Première Veille. Chaque nouvelle veille s’ouvre à 3 h 30 du matin.
 
-Besoin d'aide ? Répondez simplement à cet e-mail.
+Besoin d’aide ? Répondez simplement à cet e-mail ou écrivez à ${SUPPORT}.
 
-Que la paix et la protection vous accompagnent,
-L'équipe 7 Amen avant l’Aube`;
+Que Dieu vous accompagne à chaque aube.`;
   return { subject, html, text };
 }
 async function brevoSend(to, name, msg, tag) {
