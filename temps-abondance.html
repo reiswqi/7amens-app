@@ -1318,8 +1318,8 @@ function pioLivre(){const n=S.pio.n||{},rows=[['Mon époux ou épouse',n.conjoin
 // ---------- Les 7 Prières Sacrées (parcours des 7 veilles : l'axe principal de cet app) ----------
 // n = numéro affiché, t = titre, s = sous-titre, img = couverture (provisoire). Contenu de chaque veille : à venir (Lucas montre l'intérieur).
 const SEPT=[
- {n:0,t:'Introduction',s:'Commencez ici avant la première veille',img:'img/sv0.jpg'},
- {n:1,t:'Première Veille',s:'Le Notre Père complet',img:'img/sv1.jpg'},
+ {n:0,t:'Introduction',s:'Commencez ici avant la première veille',img:'img/sv0.jpg',vt:'6b26fb80a1707d5f7da46375',ar:133.33},
+ {n:1,t:'Première Veille',s:'Le Notre Père complet',img:'img/sv1.jpg',vt:'6b26fb67a1707d5f7da4635a',ar:133.33},
  {n:2,t:'Deuxième Veille',s:'Prière du Pardon',img:'img/sv2.jpg'},
  {n:3,t:'Troisième Veille',s:'Prière de Guérison',img:'img/sv3.jpg'},
  {n:4,t:'Quatrième Veille',s:'Prière de Libération',img:'img/sv4.jpg'},
@@ -1347,8 +1347,8 @@ const svPlus=(x,i)=>pcard(`data-a="svopen" data-i="p${i}"`,`<span class="cv" sty
 function vSept(){const id=String(V.sv||'0'),x=id[0]==='p'?SEPT_PLUS[+id.slice(1)]:SEPT[+id],i=id[0]==='p'?-1:+id;
  if(i>=0&&!svAvail(i))return `${back('lib')}<div class="brand"><span class="eyebrow">Les 7 Prières Sacrées</span><h1>${esc(x.t)}</h1><span class="rule"></span></div><div class="panel soon">${ic('lock')}<p class="small soft">Cette veille s'ouvre à 3h30 du matin, dans ${svLeft(i)}.</p></div>`;
  return `${back('lib')}<div class="brand"><span class="eyebrow">Les 7 Prières Sacrées${x.n!==undefined?` · ${x.n===0?'Introduction':'Veille '+x.n}`:''}</span><h1>${esc(x.t)}</h1><span class="rule"></span></div>
- <section class="thero" style="background-image:url(${x.img});min-height:300px"><div class="thero-in"><span class="tsub">${esc(x.s)}</span></div></section>
- <div class="panel soon"><span class="eyebrow">Bientôt</span><p class="small soft">Le contenu de cette prière sera ajouté très prochainement.</p></div>
+ ${x.vt?`<p class="small soft" style="text-align:center;margin:-4px 0 14px;font-style:italic">${esc(x.s)}</p>`:`<section class="thero" style="background-image:url(${x.img});min-height:300px"><div class="thero-in"><span class="tsub">${esc(x.s)}</span></div></section>`}
+ ${x.vt?`<div class="vtbox vert"><vturb-smartplayer id="vid-${x.vt}" style="display:block;margin:0 auto;width:100%;max-width:340px"><div class="vturb-player-placeholder" style="position:relative;width:100%;padding:${x.ar}% 0 0;z-index:0;background-color:black"></div></vturb-smartplayer></div>`:`<div class="panel soon"><span class="eyebrow">Bientôt</span><p class="small soft">Le contenu de cette prière sera ajouté très prochainement.</p></div>`}
  ${i>=0?(svDone(i)?`<div class="d21wait">✓ ${x.n===0?'Introduction terminée':'Veille '+x.n+' terminée'}</div>`:`<button class="btn gold" data-a="svdone" data-i="${i}">${ic('check')} ${x.n===0?"J'ai terminé l'introduction":"J'ai prié cette veille"}</button>`):''}`}
 // Pop-up à l'ouverture : guide vers l'étape disponible (Introduction, puis la veille du jour)
 function svPopup(k){if($('#svpop')||$('#unlock'))return;const last=String(k||'').endsWith(':b');const n=svNext();if(n<0)return;const x=SEPT[n],u=document.createElement('div');u.id='svpop';u.className='scrim';
@@ -1774,7 +1774,7 @@ function render(){S.df=S.df||{start:'',done:[],last:'',notes:{}};
  const cur={up:'home',sept:'lib',pio:'lib',pioday:'lib',pionames:'lib',pionov:'lib',defi:'lib',defiday:'lib',deficert:'lib',pray:'home',prog:'lib',sa:V.saBack==='pray'?'home':V.saBack,journal:'home',theme:'shop',offer:V.offBack,script:'shop',num:'lib',focus:'lib'}[V.tab]||V.tab;
  const enter=render.last!==V.tab;render.last=V.tab;
  app.innerHTML=`<main class="gut ${V.tab==='guide'?'chat':''} ${enter?'enter':''}" id="view">${views[V.tab]()}</main>
-  ${V.tab!=='guide'&&V.tab!=='up'&&!(V.tab==='pio'&&!pioOwned())?`<button class="lucy" data-a="tab" data-t="guide" aria-label="Des questions ? Parlez à ${PERE}"><span class="pm">L</span><span>Des questions ? Parlez à ${PERE}</span></button>`:''}
+  ${V.tab!=='guide'&&V.tab!=='up'&&!(V.tab==='pio'&&!pioOwned())&&!(V.tab==='sept'&&(SEPT[+V.sv]||{}).vt)?`<button class="lucy" data-a="tab" data-t="guide" aria-label="Des questions ? Parlez à ${PERE}"><span class="pm">L</span><span>Des questions ? Parlez à ${PERE}</span></button>`:''}
   <nav class="tabs" aria-label="Navigation">${tabs.map(t=>`<button data-a="tab" data-t="${t[0]}" ${cur===t[0]?'aria-current="page"':''}>${ic(t[2])}<span>${t[1]}</span></button>`).join('')}</nav>
   ${V.day?dayModal():''}${V.menu?menuSheet():''}${V.fm?focusModal():''}`;
  if(V.tab==='guide'){const v=$('#view');v.scrollTop=v.scrollHeight}
