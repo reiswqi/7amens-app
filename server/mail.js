@@ -60,6 +60,44 @@ Besoin d’aide ? Répondez simplement à cet e-mail ou écrivez à ${SUPPORT}.
 Que Dieu vous accompagne à chaque aube.`;
   return { subject, html, text };
 }
+// Diffusion du 19/12/2026 (approuvée par Lucas) : les vidéos de l'Introduction et de la Première Veille sont arrivées. Même modèle simple que accessEmail.
+function videosEmail(email, name) {
+  const p = firstName(name), full = String(name || '').trim().replace(/\s+/g, ' ').slice(0, 80), link = appLink('?e=' + encodeURIComponent(email));
+  const subject = p ? `${p}, vos premières prières vous attendent 🙏` : 'Vos premières prières vous attendent 🙏';
+  const B = 'font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#2b2b2b';
+  const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${h(subject)}</title></head>
+<body style="margin:0;padding:0;background:#f2f2f2">
+<div style="display:none;max-height:0;overflow:hidden">Les vidéos de votre parcours sont arrivées dans votre application.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2f2f2"><tr><td align="center" style="padding:28px 12px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:540px;background:#ffffff;border-radius:10px"><tr><td style="padding:30px 34px 26px;${B}">
+ <h1 style="margin:0 0 18px;font-family:Arial,Helvetica,sans-serif;font-size:24px;line-height:1.3;color:#7a4a12">Vos premières prières vous attendent 🙏</h1>
+ <p style="margin:0 0 14px">${full ? 'Bonjour ' + h(full) + ',' : 'Bonjour,'}</p>
+ <p style="margin:0 0 14px">Bonne nouvelle : les vidéos de votre parcours sont arrivées dans votre application.</p>
+ <p style="margin:0 0 14px">Vous pouvez dès maintenant regarder <b>l’Introduction</b>, puis prier <b>la Première Veille</b> (le Notre Père complet), accompagné pas à pas.</p>
+ <p style="margin:0 0 22px">Les veilles suivantes s’ouvriront une à une, chaque matin à 3 h 30.</p>
+ <table role="presentation" cellpadding="0" cellspacing="0" align="center" style="margin:0 auto 24px"><tr><td style="background:#7a4a12;border-radius:8px">
+  <a href="${h(link)}" style="display:inline-block;padding:15px 30px;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;color:#ffffff;text-decoration:none">Ouvrir mes prières</a>
+ </td></tr></table>
+ <p style="margin:0 0 14px">Besoin d’aide ? Répondez simplement à cet e-mail ou écrivez à <a href="mailto:${h(SUPPORT)}" style="color:#7a4a12">${h(SUPPORT)}</a>.</p>
+ <p style="margin:0 0 22px">Que Dieu vous accompagne à chaque aube.</p>
+ <p style="margin:0;font-size:12px;line-height:1.5;color:#7a7a7a">Si le bouton ne fonctionne pas, copiez ce lien dans votre navigateur :<br><a href="${h(link)}" style="color:#1a4fd6;word-break:break-all">${h(link)}</a></p>
+</td></tr></table>
+</td></tr></table></body></html>`;
+  const text = `${full ? 'Bonjour ' + full + ',' : 'Bonjour,'}
+
+Bonne nouvelle : les vidéos de votre parcours sont arrivées dans votre application.
+
+Vous pouvez dès maintenant regarder l’Introduction, puis prier la Première Veille (le Notre Père complet), accompagné pas à pas.
+
+Les veilles suivantes s’ouvriront une à une, chaque matin à 3 h 30.
+
+Ouvrir mes prières : ${link}
+
+Besoin d’aide ? Répondez simplement à cet e-mail ou écrivez à ${SUPPORT}.
+
+Que Dieu vous accompagne à chaque aube.`;
+  return { subject, html, text };
+}
 async function brevoSend(to, name, msg, tag) {
   const c = cfg();
   const r = await fetch(BREVO_URL, { method: 'POST', headers: { 'api-key': c.key, 'Content-Type': 'application/json', accept: 'application/json' },
@@ -104,4 +142,4 @@ function customEmail(subject, text) {
 <tr><td style="padding:14px 28px 14px;font-size:19px;line-height:1.6">${para}</td></tr></table></td></tr></table></body></html>`;
   return { subject, html, text: String(text).trim() };
 }
-module.exports = { customEmail, appLink, cfg, accessEmail, resetEmail, brevoSend, APP_URL, firstName };
+module.exports = { customEmail, appLink, cfg, accessEmail, videosEmail, resetEmail, brevoSend, APP_URL, firstName };

@@ -304,6 +304,38 @@ async function outboxTick() {
     catch (e) { await pool.query('insert into email_log (email, kind, status, error) values ($1,$2,$3,$4)', [to, kind, 'failed', e.message]); console.log('E-mail avulso échec', kind, e.message); }
   }
 }
+// ---------- diffusions à tous les clients (une seule fois par personne, email_log kind 'diffusion:<id>') ----------
+// Destinataires : acheteurs du produit principal (ou libérés à la main) dont l'achat est arrivé AVANT la 1re exécution de la diffusion,
+// non bloqués (remboursement, chargeback, admin, pays), hors achats de test. Respecte la limite Brevo du jour (la suite part le lendemain).
+const BROADCASTS = [{ id: 'videos-1', make: MAIL.videosEmail }];   // 19/12/2026 : vidéos Introduction + Première Veille (texte approuvé par Lucas)
+let bcBusy = false;
+async function broadcastTick() {
+  const c = MAIL.cfg(); if (!c.key || !c.sender || bcBusy) return; bcBusy = true;
+  try {
+    for (const b of BROADCASTS) {
+      const kind = 'diffusion:' + b.id;
+      let since = await getSetting(kind + ':since', null); if (!since) { since = new Date().toISOString(); await setSetting(kind + ':since', since); }
+      const r = await pool.query(`select p.email, (array_agg(p.name order by p.received_at desc) filter (where p.name is not null))[1] as name
+        from purchases p
+        where p.email is not null and p.product = 'main' and p.event in ('order.paid','subscription.created','subscription.renewed','manual.grant')
+          and p.received_at <= $1::timestamptz
+          and p.email !~ '@example\\.(com|org|net)$' and coalesce(p.kp_id,'') not like 'test\\_%'
+          and not exists (select 1 from email_log l where l.email = p.email and l.kind = $2 and l.status = 'sent')
+          and (select count(*) from email_log l where l.email = p.email and l.kind = $2 and l.status = 'failed') < 3
+        group by p.email order by min(p.received_at)`, [since, kind]);
+      let n = 0;
+      for (const x of r.rows) {
+        if ((await sentToday()) >= c.limit) { console.log('Diffusion', b.id, ': limite Brevo du jour atteinte, la suite demain'); break; }
+        const a = await accessOf(x.email); if (a.blocked || !a.paid) continue;
+        try { const id = await MAIL.brevoSend(x.email, x.name, b.make(x.email, x.name), 'diffusion');
+          await pool.query('insert into email_log (email, kind, status, message_id) values ($1,$2,$3,$4)', [x.email, kind, 'sent', id]); n++; }
+        catch (e) { await pool.query('insert into email_log (email, kind, status, error) values ($1,$2,$3,$4)', [x.email, kind, 'failed', e.message]); console.log('Diffusion échec', e.message); }
+      }
+      if (n) console.log('Diffusion', b.id, ':', n, 'e-mail(s) envoyé(s)');
+    }
+  } catch (e) { console.log('diffusion', e.message); } finally { bcBusy = false; }
+}
+setTimeout(() => broadcastTick(), 40e3).unref(); setInterval(() => broadcastTick(), 10 * 60e3).unref();
 setTimeout(() => outboxTick().catch(e => console.log('outbox', e.message)), 20e3).unref();
 setInterval(() => outboxTick().catch(e => console.log('outbox', e.message)), 10 * 60e3).unref();
 setInterval(funnelTick, process.env.FUNNEL_FAKE_NOW ? 1500 : 5 * 60e3).unref(); setTimeout(funnelTick, 30e3).unref();
