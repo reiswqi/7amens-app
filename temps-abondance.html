@@ -586,7 +586,7 @@ blockquote cite{display:block;margin-top:6px;font:900 11px var(--body);letter-sp
 .pionov{margin:10px 0;font:500 18px/1.55 var(--display);color:var(--ink)}.pionov .pionm{color:#f3dc98}
 .svnum{left:8px;right:auto;top:8px;width:30px;height:30px;padding:0;border-radius:50%;display:grid;place-items:center;font:700 14px var(--body);letter-spacing:0;background:#c9983a!important;color:#1a1206}
 .pc .cv .svok{top:auto;bottom:8px;left:8px;background:rgba(20,147,100,.9)}
-.modal.svpop{gap:12px;text-align:center}.svhero{background-position:center 35%}
+.modal.svpop{gap:12px;text-align:center}.scrim>.modal{box-sizing:border-box;max-width:min(380px,calc(100vw - 40px))}.svhero{background-position:center 35%}
 .svpimg{position:relative;display:block;width:100%;aspect-ratio:4/3;border-radius:12px;background:#000 center/cover;border:1px solid rgba(220,192,132,.5)}
 .svpimg .svnum{position:absolute}
 .lucy{position:absolute;right:14px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:6;display:flex;align-items:center;gap:9px;padding:7px 16px 7px 7px;border-radius:999px;background:#fbf3df;color:#2a1d0c;font-weight:800;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.45);border:1px solid rgba(220,192,132,.8)}
@@ -1321,7 +1321,7 @@ const SEPT=[
  {n:0,t:'Introduction',s:'Commencez ici avant la première veille',img:'img/sv0.jpg',vt:'6b26fb80a1707d5f7da46375',ar:133.33},
  {n:1,t:'Première Veille',s:'Le Notre Père complet',img:'img/sv1.jpg',vt:'6b26fb67a1707d5f7da4635a',ar:133.33},
  {n:2,t:'Deuxième Veille',s:'Prière du Pardon',img:'img/sv2.jpg',vt:'6b2afa355402f2339edbb4b3',ar:133.33},
- {n:3,t:'Troisième Veille',s:'Prière de Guérison',img:'img/sv3.jpg'},
+ {n:3,t:'Troisième Veille',s:'Prière de Guérison',img:'img/sv3.jpg',vt:'6b2c30dc8bc8c85a9d128666',ar:133.33},
  {n:4,t:'Quatrième Veille',s:'Prière de Libération',img:'img/sv4.jpg'},
  {n:5,t:'Cinquième Veille',s:'Prière de Prospérité',img:'img/sv5.jpg'},
  {n:6,t:'Sixième Veille',s:'Prière de la Paix',img:'img/sv6.jpg'},
@@ -1350,6 +1350,13 @@ function vSept(){const id=String(V.sv||'0'),x=id[0]==='p'?SEPT_PLUS[+id.slice(1)
  ${x.vt?`<p class="small soft" style="text-align:center;margin:-4px 0 14px;font-style:italic">${esc(x.s)}</p>`:`<section class="thero" style="background-image:url(${x.img});min-height:300px"><div class="thero-in"><span class="tsub">${esc(x.s)}</span></div></section>`}
  ${x.vt?`<div class="vtbox vert"><vturb-smartplayer id="vid-${x.vt}" style="display:block;margin:0 auto;width:100%;max-width:340px"><div class="vturb-player-placeholder" style="position:relative;width:100%;padding:${x.ar}% 0 0;z-index:0;background-color:black"></div></vturb-smartplayer></div>`:`<div class="panel soon"><span class="eyebrow">Bientôt</span><p class="small soft">Le contenu de cette prière sera ajouté très prochainement.</p></div>`}
  ${i>=0?(svDone(i)?`<div class="d21wait">✓ ${x.n===0?'Introduction terminée':'Veille '+x.n+' terminée'}</div>`:`<button class="btn gold" data-a="svdone" data-i="${i}">${ic('check')} ${x.n===0?"J'ai terminé l'introduction":"J'ai prié cette veille"}</button>`):''}`}
+// Offre « Découvrez votre ange gardien » proposée juste après la Troisième Veille (page de vente OFFERS 'ange')
+function angePopup(){if($('#svpop'))return;const o=OFFERS.find(x=>x.id==='ange');if(!o||!o.url)return;const u=document.createElement('div');u.id='svpop';u.className='scrim';
+ u.innerHTML=`<div class="modal svpop" role="dialog" aria-modal="true" aria-label="${esc(o.t)}"><span class="svpimg" style="background-image:url(${o.img});background-size:contain;background-repeat:no-repeat;background-position:center;background-color:#0b1530;height:260px"></span>
+  <span class="eyebrow">✓ Troisième Veille priée</span><h2>Quelqu'un veille sur vous</h2>
+  <p>Vous venez de confier votre guérison au Seigneur. Découvrez maintenant l'ange gardien qui vous accompagne : quelques questions simples, et un message personnel à garder près de vous.</p>
+  <button class="btn gold" data-a="angego">Découvrir mon ange →</button><button class="linkbtn" data-a="svpopno">Plus tard</button></div>`;
+ document.body.appendChild(u);track('offre',{id:'ange',ev:'vue',src:'veille3'})}
 // Pop-up à l'ouverture : guide vers l'étape disponible (Introduction, puis la veille du jour)
 function svPopup(k){if($('#svpop')||$('#unlock'))return;const last=String(k||'').endsWith(':b');const n=svNext();if(n<0)return;const x=SEPT[n],u=document.createElement('div');u.id='svpop';u.className='scrim';
  u.innerHTML=`<div class="modal svpop" role="dialog" aria-modal="true" aria-label="Les 7 Prières Sacrées"><span class="svpimg" style="background-image:url(${x.img})"><span class="badge svnum">${x.n}</span></span>
@@ -1857,8 +1864,10 @@ document.addEventListener('click',e=>{
  else if(a==='upbuy'){const x=UPS.find(u=>u.id===b.dataset.i);if(!x||!x.offer)return;track('offre',{id:x.id,ev:'clic'});location.href=x.offer.url;return}
  else if(a==='upsoon'){toast('Ce contenu sera disponible très bientôt.');return}
  else if(a==='svlock'){const i=+b.dataset.i;toast(`Cette veille s'ouvre à 3h30 du matin, dans ${svLeft(i)}.`);return}
+ else if(a==='angego'){const o=OFFERS.find(x=>x.id==='ange');$('#svpop')&&$('#svpop').remove();track('offre',{id:'ange',ev:'clic',src:'veille3'});const l=document.createElement('a');l.href=o.url;l.target='_blank';l.rel='noopener';l.click();return}
  else if(a==='svdone'){const i=+b.dataset.i;if(!svAvail(i))return;if(!svDone(i)){S.sv7.done.push(i);save();track('sept',{fait:i})}
   if(i===0){V.sv='1';V.tab='sept';render();$('#view')&&($('#view').scrollTop=0);toast('✓ Introduction terminée. Voici votre première veille.');return}
+  if(i===3){V.tab='lib';render();angePopup();return}   // Lucas (23/12/2026) : après la 3e veille, offre « Découvrez votre ange gardien »
   V.tab='lib';render();const nx=svNext();toast(i>=7?'🙏 Vous avez prié les 7 veilles. Que Dieu vous bénisse.':nx>0?`🙏 Veille ${i} priée. La ${SEPT[nx].t.toLowerCase()} est déjà ouverte.`:`🙏 Veille ${i} priée. La suivante s'ouvre à 3h30 du matin.`);return}
  else if(a==='svpopgo'){$('#svpop')?.remove();V.sv=b.dataset.i;V.tab='sept'}
  else if(a==='svpopno'){$('#svpop')?.remove();return}
